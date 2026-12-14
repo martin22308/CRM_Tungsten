@@ -16,15 +16,28 @@ async function ensureLeadStatusConstraint() {
   leadStatusConstraintEnsured = true;
   try {
     await runAsService(async (db) => {
+      const check = await db.query(`
+        SELECT pg_get_constraintdef(c.oid) AS def
+        FROM pg_constraint c
+        JOIN pg_class t ON t.oid = c.conrelid
+        JOIN pg_namespace n ON n.oid = t.relnamespace
+        WHERE n.nspname = 'public'
+          AND t.relname = 'crm_contacts'
+          AND c.conname = 'crm_contacts_lead_status_check'
+        LIMIT 1;
+      `);
+      const def = String(check.rows[0]?.def || '');
+      if (def.includes('عقد')) return;
+
       await db.query(`
         ALTER TABLE public.crm_contacts DROP CONSTRAINT IF EXISTS crm_contacts_lead_status_check;
         ALTER TABLE public.crm_contacts ADD CONSTRAINT crm_contacts_lead_status_check
           CHECK (lead_status IN ('جديد', 'قيد المتابعة', 'عقد', 'تم الفوز', 'عميل', 'خاسر'));
       `);
     });
-  } catch (err) {
+  } catch (err: any) {
     leadStatusConstraintEnsured = false;
-    console.warn('[CRM] Could not ensure crm_contacts_lead_status_check:', err);
+    console.warn('[CRM] Could not ensure crm_contacts_lead_status_check:', err?.message || err);
   }
 }
 void ensureLeadStatusConstraint();
