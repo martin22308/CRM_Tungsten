@@ -148,7 +148,7 @@ export default function MobileAppPreviewPage() {
               ) : (
                 <div className="space-y-2">
                   <a
-                    href="exp://u.expo.dev/update/01a27433-8f6e-75d6-9d25-317ab60bbbe9"
+                    href="exp://u.expo.dev/update/01a27f7c-d6be-7699-afbe-80e30f0cc63a"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-4 py-2.5 text-xs font-bold text-white transition shadow-sm"
                   >
                     <Smartphone className="h-4 w-4" />
