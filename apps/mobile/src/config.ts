@@ -3,9 +3,6 @@ import { Platform } from 'react-native';
 export const PRODUCTION_API_URL = 'https://crm.tungsten-media.online';
 
 export function getDefaultApiBaseUrl(): string {
-  if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location?.origin) {
-    return window.location.origin;
-  }
   return PRODUCTION_API_URL;
 }
 
