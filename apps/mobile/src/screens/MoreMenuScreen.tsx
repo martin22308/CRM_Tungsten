@@ -1,5 +1,5 @@
 import React from 'react';
-import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useApp } from '../context/AppContext';
 import { AppHeader, Badge, Card, PrimaryButton, SelectField } from '../components/UI';
@@ -117,12 +117,19 @@ export default function MoreMenuScreen({ navigation }: { navigation: any }) {
 
         <PrimaryButton
           label={tr('تسجيل الخروج', 'Sign Out')}
-          onPress={() =>
-            Alert.alert(tr('تسجيل الخروج', 'Sign Out'), tr('هل تريد الخروج من الحساب؟', 'Sign out of your account?'), [
+          onPress={() => {
+            const msg = tr('هل تريد الخروج من الحساب؟', 'Sign out of your account?');
+            if (Platform.OS === 'web') {
+              if (typeof window !== 'undefined' && window.confirm(msg)) {
+                void signOut();
+              }
+              return;
+            }
+            Alert.alert(tr('تسجيل الخروج', 'Sign Out'), msg, [
               { text: tr('إلغاء', 'Cancel'), style: 'cancel' },
               { text: tr('خروج', 'Sign Out'), style: 'destructive', onPress: () => void signOut() },
-            ])
-          }
+            ]);
+          }}
           tone="rose"
           icon="log-out-outline"
         />

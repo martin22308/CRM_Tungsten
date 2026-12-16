@@ -130,9 +130,9 @@ export default function CrmContactsScreen({ navigation }: { navigation: any }) {
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+    <View style={{ flex: 1, backgroundColor: colors.bg, width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
       <AppHeader
-        title={tr('مسار العملاء المحتملين (Leads Pipeline)', 'Leads Pipeline')}
+        title={tr('العملاء المحتملين', 'Leads Pipeline')}
         rightAction={
           <TouchableOpacity
             onPress={() => {
@@ -173,18 +173,20 @@ export default function CrmContactsScreen({ navigation }: { navigation: any }) {
           placeholder={tr('بحث بالاسم، الهاتف، Lead ID...', 'Search name, phone, Lead ID...')}
         />
 
-        <View style={{ flexDirection: ar ? 'row-reverse' : 'row', alignItems: 'center', gap: 8 }}>
-          <PillRow
-            selected={statusFilter}
-            onSelect={setStatusFilter}
-            items={[
-              { key: 'all', label: tr('كل الحالات', 'All Statuses') },
-              { key: 'جديد', label: labelLeadStatus('جديد') },
-              { key: 'قيد المتابعة', label: labelLeadStatus('قيد المتابعة') },
-              { key: 'عقد', label: labelLeadStatus('عقد') },
-              { key: 'خاسر', label: labelLeadStatus('خاسر') },
-            ]}
-          />
+        <View style={{ flexDirection: ar ? 'row-reverse' : 'row', alignItems: 'center', gap: 8, width: '100%' }}>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <PillRow
+              selected={statusFilter}
+              onSelect={setStatusFilter}
+              items={[
+                { key: 'all', label: tr('كل الحالات', 'All Statuses') },
+                { key: 'جديد', label: labelLeadStatus('جديد') },
+                { key: 'قيد المتابعة', label: labelLeadStatus('قيد المتابعة') },
+                { key: 'عقد', label: labelLeadStatus('عقد') },
+                { key: 'خاسر', label: labelLeadStatus('خاسر') },
+              ]}
+            />
+          </View>
           {!isSales ? (
             <TouchableOpacity
               onPress={() => setMyOnly((v) => !v)}

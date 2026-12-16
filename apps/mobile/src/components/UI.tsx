@@ -50,6 +50,9 @@ export function AppHeader({
         backgroundColor: colors.surface,
         borderBottomWidth: 1,
         borderBottomColor: colors.border,
+        width: '100%',
+        maxWidth: '100%',
+        overflow: 'hidden',
       }}
     >
       <View
@@ -60,7 +63,7 @@ export function AppHeader({
           gap: 8,
         }}
       >
-        <View style={{ flexDirection: ar ? 'row-reverse' : 'row', alignItems: 'center', gap: 10, flex: 1 }}>
+        <View style={{ flexDirection: ar ? 'row-reverse' : 'row', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
           {onBack ? (
             <TouchableOpacity
               onPress={onBack}
@@ -85,7 +88,7 @@ export function AppHeader({
             />
           )}
 
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, minWidth: 0 }}>
             <Text
               numberOfLines={1}
               style={{
@@ -111,7 +114,7 @@ export function AppHeader({
           </View>
         </View>
 
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 }}>
           {rightAction}
           {canSwitchView ? (
             <TouchableOpacity
@@ -376,6 +379,7 @@ export function PillRow({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
+      style={{ maxWidth: '100%', flexGrow: 0, flexShrink: 1 }}
       contentContainerStyle={{
         flexDirection: ar ? 'row-reverse' : 'row',
         gap: 8,

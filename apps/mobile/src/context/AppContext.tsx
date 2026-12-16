@@ -248,16 +248,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const statusData = (await statusRes.json()) as AdminStatus;
       setAdminStatus(statusData);
 
-      const isClinicOnly =
-        Boolean(statusData.is_clinic_user) &&
-        !statusData.is_owner &&
-        !statusData.is_admin &&
-        !statusData.is_manager &&
-        !statusData.is_sales &&
-        !statusData.is_client_company &&
-        !statusData.is_client_brand;
-
-      if (!isClinicOnly) {
+      try {
         const wsRes = await fetch(`${baseUrl}/api/crm/workspaces`, { headers });
         if (wsRes.ok) {
           const wsJson = await wsRes.json();
@@ -273,8 +264,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             setActiveWorkspaceState(null);
             setUserRole(null);
           }
+        } else {
+          setWorkspaces([]);
+          setActiveWorkspaceState(null);
+          setUserRole(null);
         }
-      } else {
+      } catch {
         setWorkspaces([]);
         setActiveWorkspaceState(null);
         setUserRole(null);
